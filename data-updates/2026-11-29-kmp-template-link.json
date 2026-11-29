@@ -1,0 +1,27 @@
+{
+  "projects": [
+    {
+      "id": "kmp-native-base",
+      "name": "KMP Native Base",
+      "context": "personal",
+      "desc": {
+        "en": "Kotlin Multiplatform template for Android, Desktop and iOS, now archived and folded into Templetry's KMP templates.",
+        "es": "Plantilla Kotlin Multiplatform para Android, Escritorio e iOS, ya archivada e integrada en las plantillas KMP de Templetry."
+      },
+      "tags": [
+        "Kotlin Multiplatform",
+        "Compose Multiplatform",
+        "Clean Architecture",
+        "Ktor",
+        "Detekt",
+        "CI/CD"
+      ],
+      "github": "https://github.com/Templetry/kmp",
+      "demo": null,
+      "long_desc": {
+        "en": "A production-grade starting point for Kotlin Multiplatform apps targeting Android, Desktop and iOS. It ships a modular Clean Architecture (core, data, domain and feature layers), Gradle convention plugins, a Ktor client factory with expect/actual engines and AI context docs so assistants understand the codebase. A CI workflow runs Detekt, compiles all three targets, runs the unit tests and builds the APK on every push and pull request. The repository is now archived: it was folded into the Templetry catalog as the foundation of its KMP parent.",
+        "es": "Un punto de partida de nivel producción para apps Kotlin Multiplatform en Android, Escritorio e iOS. Incluye una Clean Architecture modular (capas core, data, domain y feature), convention plugins de Gradle, una factoría de clientes Ktor con motores expect/actual y documentación de contexto para que los asistentes de IA entiendan el código. Un workflow de CI ejecuta Detekt, compila los tres targets, lanza los tests unitarios y genera el APK en cada push y pull request. El repositorio está archivado: se integró en el catálogo de Templetry como base de su parent KMP."
+      }
+    }
+  ]
+}
