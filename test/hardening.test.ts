@@ -4,6 +4,8 @@ import worker from '../src/index.ts'
 import { listRoutes } from '../src/router.ts'
 import { OPENAPI_SPEC } from '../src/openapi.ts'
 import { SWAGGER_UI } from '../src/security.ts'
+import { timingSafeEqual } from '../src/auth.ts'
+import { limiterKeyForIp } from '../src/ratelimit.ts'
 
 // ── Harness ───────────────────────────────────────────────────────────────────
 
@@ -294,4 +296,32 @@ test('errors, /auth/check and the docs are never stored', async () => {
   await call('/projects/missing'); await call('/nope'); await call('/auth/check', { auth: true })
   await call('/docs'); await call('/openapi.json')
   assert.equal(store.size, 0)
+})
+
+test('timingSafeEqual: equal, different, prefix, longer and empty secrets', () => {
+  assert.equal(timingSafeEqual('secret', 'secret'), true)
+  assert.equal(timingSafeEqual('secreT', 'secret'), false)
+  assert.equal(timingSafeEqual('secre', 'secret'), false)
+  assert.equal(timingSafeEqual('secrets', 'secret'), false)
+  assert.equal(timingSafeEqual('', ''), false)
+  assert.equal(timingSafeEqual('x', ''), false)
+  assert.equal(timingSafeEqual('contraseña', 'contraseña'), true)
+})
+
+test('an unset API_SECRET never authenticates, not even an empty token', async () => {
+  const kv = fakeKv(SEED)
+  const env = { CAREER_KV: kv, ALLOWED_ORIGIN: '*' } as never
+  const res = await worker.fetch(new Request('https://x/personal', { method: 'PUT', headers: { Authorization: 'Bearer ' }, body: '{}' }), env, {} as never)
+  assert.equal(res.status, 401)
+})
+
+test('limiter keys: IPv6 clients share one key per /64, IPv4 is untouched', () => {
+  assert.equal(limiterKeyForIp('203.0.113.7'), '203.0.113.7')
+  assert.equal(limiterKeyForIp('unknown'), 'unknown')
+  const a = limiterKeyForIp('2001:db8:1:2:aaaa:bbbb:cccc:dddd')
+  assert.equal(a, limiterKeyForIp('2001:0db8:0001:0002::1'))
+  assert.equal(a, '2001:db8:1:2::/64')
+  assert.notEqual(a, limiterKeyForIp('2001:db8:1:3::1'))
+  assert.equal(limiterKeyForIp('::1'), '0:0:0:0::/64')
+  assert.equal(limiterKeyForIp('not:an:ip:::::::x'), 'not:an:ip:::::::x')
 })
