@@ -176,7 +176,7 @@ const SEED = {
     { id: 'kmp-native-base', name: 'KMP Native Base',       context: 'personal',
       desc: { en: 'Kotlin Multiplatform template — Android + Desktop + iOS — modular clean architecture, convention plugins and CI.',
               es: 'Plantilla Kotlin Multiplatform — Android + Desktop + iOS — arquitectura limpia modular, convention plugins y CI.' },
-      tags: ['Kotlin Multiplatform', 'Compose Multiplatform', 'Clean Architecture', 'CI/CD'], github: 'https://github.com/Sebas1705/KMPNativeBase',              demo: null },
+      tags: ['Kotlin Multiplatform', 'Compose Multiplatform', 'Clean Architecture', 'CI/CD'], github: 'https://github.com/Templetry/kmp',              demo: null },
     { id: 'profesores-a-casa', name: 'TutorsAtHome',        context: 'academic',
       desc: { en: 'Distributed web app connecting private tutors with students — Spring Boot, RabbitMQ, HAProxy, Docker.',
               es: 'App web distribuida que conecta profesores particulares con alumnos — Spring Boot, RabbitMQ, HAProxy, Docker.' },
